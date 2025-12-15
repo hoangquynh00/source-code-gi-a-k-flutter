@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import 'api.dart';
 import 'model/product.dart';
 import 'product_detail.dart';
@@ -29,10 +28,7 @@ class _MyProductState extends State<MyProduct> {
         elevation: 0,
         title: const Text(
           "Products",
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            fontSize: 26,
-          ),
+          style: TextStyle(fontWeight: FontWeight.bold, fontSize: 24),
         ),
       ),
       body: FutureBuilder<List<Product>>(
@@ -47,41 +43,42 @@ class _MyProductState extends State<MyProduct> {
               child: Text(
                 "Lỗi tải dữ liệu:\n${snap.error}",
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontSize: 18, color: Colors.red),
+                style: const TextStyle(color: Colors.red),
               ),
             );
           }
 
-          if (!snap.hasData || snap.data!.isEmpty) {
-            return const Center(
-              child: Text(
-                "Không có sản phẩm",
-                style: TextStyle(fontSize: 18),
-              ),
-            );
+          final products = snap.data ?? [];
+          if (products.isEmpty) {
+            return const Center(child: Text("Không có sản phẩm"));
           }
 
-          final products = snap.data!;
-          return _buildGrid(products);
-        },
-      ),
-    );
-  }
+          return LayoutBuilder(
+            builder: (context, constraints) {
+              final w = constraints.maxWidth;
 
-  Widget _buildGrid(List<Product> products) {
-    return Padding(
-      padding: const EdgeInsets.all(12.0),
-      child: GridView.builder(
-        itemCount: products.length,
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 4,
-          childAspectRatio: 3 / 4,
-          mainAxisSpacing: 16,
-          crossAxisSpacing: 16,
-        ),
-        itemBuilder: (context, index) {
-          final p = products[index];
-          return _productCard(p);
+              int crossAxisCount = 2; // 📱 phone
+              if (w >= 900) crossAxisCount = 4; // 🖥
+              else if (w >= 600) crossAxisCount = 3; // tablet
+
+              return Padding(
+                padding: const EdgeInsets.all(12),
+                child: GridView.builder(
+                  itemCount: products.length,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: crossAxisCount,
+                    childAspectRatio: 0.72,
+                    mainAxisSpacing: 12,
+                    crossAxisSpacing: 12,
+                  ),
+                  itemBuilder: (context, index) {
+                    final p = products[index];
+                    return _productCard(p);
+                  },
+                ),
+              );
+            },
+          );
         },
       ),
     );
@@ -89,6 +86,7 @@ class _MyProductState extends State<MyProduct> {
 
   Widget _productCard(Product p) {
     return InkWell(
+      borderRadius: BorderRadius.circular(18),
       onTap: () {
         Navigator.push(
           context,
@@ -102,33 +100,43 @@ class _MyProductState extends State<MyProduct> {
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(18),
         ),
+        clipBehavior: Clip.antiAlias,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Expanded(
-              child: ClipRRect(
-                borderRadius:
-                    const BorderRadius.vertical(top: Radius.circular(18)),
+            // ✅ ẢNH KHÔNG BỊ THU NHỎ
+            AspectRatio(
+              aspectRatio: 1,
+              child: Container(
+                color: Colors.white,
                 child: Image.network(
-                  p.thumbnail,
-                  fit: BoxFit.contain,
-                  width: double.infinity,
+                  p.thumbnail, // ✅ DUMMYJSON
+                  fit: BoxFit.cover,
+                  loadingBuilder: (context, child, progress) {
+                    if (progress == null) return child;
+                    return const Center(
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    );
+                  },
+                  errorBuilder: (_, __, ___) => const Center(
+                    child: Icon(Icons.broken_image, size: 40),
+                  ),
                 ),
               ),
             ),
-            const SizedBox(height: 8),
+
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8),
+              padding: const EdgeInsets.fromLTRB(10, 10, 10, 0),
               child: Text(
                 p.title,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 14),
+                style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
               ),
             ),
-            const SizedBox(height: 4),
+
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+              padding: const EdgeInsets.fromLTRB(10, 6, 10, 10),
               child: Text(
                 "\$${p.price}",
                 style: const TextStyle(

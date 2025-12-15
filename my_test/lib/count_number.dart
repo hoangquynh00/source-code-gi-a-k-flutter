@@ -1,78 +1,85 @@
 import 'package:flutter/material.dart';
 
-class CountNumberApp extends StatefulWidget {
-  const CountNumberApp({super.key});
+class CountNumberScreen extends StatefulWidget {
+  const CountNumberScreen({super.key});
 
   @override
-  State<CountNumberApp> createState() => _CountNumberAppState();
+  State<CountNumberScreen> createState() => _CountNumberScreenState();
 }
 
-class _CountNumberAppState extends State<CountNumberApp> {
+class _CountNumberScreenState extends State<CountNumberScreen> {
   int _number = 0;
 
-  Color get _textColor {
+  Color get numberColor {
     if (_number > 0) return Colors.green;
-    if (_number < 0) return Colors.red;
-    return Colors.black;
+    return Colors.red; // 0 và số âm đều màu đỏ
   }
 
   @override
   Widget build(BuildContext context) {
-    return 
-       Scaffold(
-        appBar: AppBar(
-          title: const Text("Ứng dụng đếm số"),
-          centerTitle: true,
-        ),
-        body: Center(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                "$_number",
-                style: TextStyle(
-                  fontSize: 60,
-                  color: _textColor,
-                  fontWeight: FontWeight.bold,
-                ),
+    return Scaffold(
+      backgroundColor: const Color(0xFFFFF4FA),
+      appBar: AppBar(
+        title: const Text("Ứng dụng đếm số"),
+        centerTitle: true,
+        backgroundColor: const Color(0xFF2196F3),
+        foregroundColor: Colors.white,
+      ),
+      body: Center(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            const Text(
+              "Giá trị hiện tại:",
+              style: TextStyle(fontSize: 22),
+            ),
+            const SizedBox(height: 18),
+            Text(
+              "$_number",
+              style: TextStyle(
+                fontSize: 90,
+                fontWeight: FontWeight.bold,
+                color: numberColor,
               ),
-              const SizedBox(height: 20),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  ElevatedButton(
-                    onPressed: () {
-                      setState(() {
-                        _number--;
-                      });
-                    },
-                    child: const Text("- Giảm"),
+            ),
+            const SizedBox(height: 30),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                ElevatedButton(
+                  onPressed: () => setState(() => _number--),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.red,
+                    foregroundColor: Colors.black,
+                    shape: const StadiumBorder(),
                   ),
-                  const SizedBox(width: 10),
-                  ElevatedButton(
-                    onPressed: () {
-                      setState(() {
-                        _number = 0;
-                      });
-                    },
-                    child: const Text("Reset"),
+                  child: const Text("Giảm"),
+                ),
+                const SizedBox(width: 16),
+                ElevatedButton(
+                  onPressed: () => setState(() => _number = 0),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.grey,
+                    foregroundColor: Colors.black,
+                    shape: const StadiumBorder(),
                   ),
-                  const SizedBox(width: 10),
-                  ElevatedButton(
-                    onPressed: () {
-                      setState(() {
-                        _number++;
-                      });
-                    },
-                    child: const Text("+ Tăng"),
+                  child: const Text("Đặt lại"),
+                ),
+                const SizedBox(width: 16),
+                ElevatedButton(
+                  onPressed: () => setState(() => _number++),
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.green,
+                    foregroundColor: Colors.black,
+                    shape: const StadiumBorder(),
                   ),
-                ],
-              )
-            ],
-          ),
+                  child: const Text("Tăng"),
+                ),
+              ],
+            ),
+          ],
         ),
-      );
-    
+      ),
+    );
   }
-
 }

@@ -1,7 +1,24 @@
+import 'dart:math';
 import 'package:flutter/material.dart';
 
 class MyClassroom extends StatelessWidget {
   const MyClassroom({super.key});
+
+  static final _random = Random();
+
+  static const _colors = [
+    Colors.blue,
+    Colors.indigo,
+    Colors.teal,
+    Colors.green,
+    Colors.deepPurple,
+    Colors.cyan,
+    Colors.blueGrey,
+  ];
+
+  Color _randomColor() {
+    return _colors[_random.nextInt(_colors.length)];
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +51,7 @@ class MyClassroom extends StatelessWidget {
       padding: const EdgeInsets.all(12),
       height: 100,
       decoration: BoxDecoration(
-        color: Colors.blue,
+        color: _randomColor(),
         borderRadius: BorderRadius.circular(10),
       ),
       child: Stack(

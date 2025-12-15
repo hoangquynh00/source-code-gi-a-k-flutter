@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:my_test/Bai1_API/my_product.dart';
 import 'package:my_test/Bai2_API/my_login_logout.dart';
 import 'package:my_test/Bai3_API/product_list_screen.dart';
-import 'package:my_test/advanced_place_list.dart';
+import 'package:my_test/bmi_screen.dart';
 import 'package:my_test/change_color_app.dart';
-import 'package:my_test/count_down.dart';
+import 'package:my_test/count_down_screen.dart';
 import 'package:my_test/count_number.dart';
-import 'package:my_test/data/Notifiers_data.dart';
 import 'package:my_test/myclassroom.dart';
 import 'package:my_test/myplace.dart';
-import 'package:my_test/simple_place_list.dart';
+import 'package:my_test/saved_places_screen.dart';
+
 
 class WidgetDrawer extends StatelessWidget {
   const WidgetDrawer({super.key});
@@ -20,28 +20,19 @@ class WidgetDrawer extends StatelessWidget {
       appBar: AppBar(
         title: Text("Danh sách bài tập"),
         centerTitle: true,
-        actions: [
-          IconButton(onPressed: () {
-            isDarkModeNotifier.value = !isDarkModeNotifier.value;
-          }, icon: ValueListenableBuilder(valueListenable: isDarkModeNotifier, builder: (context, isDarkMode, child) {
-              return isDarkMode? Icon(Icons.dark_mode):Icon(Icons.light_mode); 
-          },))
-        ],
       ),
-      body:Padding(padding: EdgeInsets.symmetric(horizontal: 45),
+      body: Padding(padding: EdgeInsetsGeometry.symmetric(horizontal: 24),
       child: Center(
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            SizedBox(         
-              height: 300,
-              child:Image.asset("assets/images/hihi.png"),
-            ),
-            Text("Chào mừng bạn đến khám phá bài tập 💕"),
+            SizedBox(
+              height:400,
+              child:Image.asset("assets/images/beach.png"),
+            )
           ],
         ),
       ),
-       ),
+      ),
       drawer: 
           SafeArea(
             child: Drawer(
@@ -64,16 +55,16 @@ class WidgetDrawer extends StatelessWidget {
                   SizedBox(height: 20,),
                   ElevatedButton(onPressed: () {
                     Navigator.push(context, MaterialPageRoute(builder: (context) {
-                      return SimplePlaceList();
+                      return BmiScreen();
                     },));
-                  }, child: Text("Bài 3: Địa điểm đơn giản")),
+                  }, child: Text("Bài 3: App bmi")),
                   SizedBox(height:20,),
                   // bài 4
                   ElevatedButton(onPressed: () {
                     Navigator.push(context, MaterialPageRoute(builder: (context) {
-                      return AdvancedPlaceList();
+                      return SavedPlacesScreen() ;
                     },));
-                  }, child: Text("Bài 4:Địa điểm phức tạp")),
+                  }, child: Text("Bài 4: Du lịch")),
                   // bai 5
                   SizedBox(height: 20,),
                   ElevatedButton(onPressed: () {
@@ -84,15 +75,15 @@ class WidgetDrawer extends StatelessWidget {
                   SizedBox(height: 20,),
                   ElevatedButton(onPressed: () {
                     Navigator.push(context, MaterialPageRoute(builder: (context) {
-                      return CountNumberApp();
+                      return CountNumberScreen();
                     },));
-                  }, child: Text("Bài 6: Bộ đếm số")),
+                  }, child: Text("Bài 6: ứng dụng đếm số")),
                   SizedBox(height: 20,),
                   ElevatedButton(onPressed: () {
                     Navigator.push(context, MaterialPageRoute(builder: (context) {
-                      return CountDownTimerPage();
+                      return CountDownScreen();
                     },));
-                  }, child: Text("Bài 7: Đếm ngược thời gian")),
+                  }, child: Text("Bài 7: bộ đếm thời gian")),
                   SizedBox(height: 20,),
                   ElevatedButton(onPressed: () {
                     Navigator.push(context, MaterialPageRoute(builder: (context) {
